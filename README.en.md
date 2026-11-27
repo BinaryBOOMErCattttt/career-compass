@@ -1,9 +1,44 @@
 # two-gates
 
+[中文](README.md) | **English**
+
 **Just for fun.** A personal, experimental career-planning judgment framework. Not professional advice, and no guarantee that its conclusions are correct.
 
 ---
 
+## What it produces, in 30 seconds
+
+**The user says:**
+
+> CS freshman, non-211 undergrad, no recommendation-for-grad-school (保研) quota, wants to enter manufacturing. First principle: wide optionality. Second principle: AI can only be a tool, never the decision-maker.
+
+**What it does first — it does not answer. It asks for four missing facts:**
+
+| Missing | Why it must be asked first |
+|---|---|
+| Full school name (not "non-211") | "Non-211" ranges from a strong provincial school to a brand-new third-tier college — recommendation quotas, recruiting pipelines, and interview treatment all differ |
+| Does the school have a 保研 quota | Only 366 schools nationwide do. Without one, every "get recommended" plan is fiction |
+| Hours per week actually available | "Four full years" does not answer "hours per week" |
+| Does the lab advisor have real hardware | Decides whether action #1 is "take over a module" or "switch labs" |
+
+**Then it outputs:**
+
+> **Don't bet on the algorithm track. Build the electrical foundation.**
+>
+> Industrial-robot supply chain gross margins: core components 33–37%, complete machines 20–29%, system integration 11–12%.
+> Job distribution runs the other way: application engineers 30%, system integration 20% — **half the roles sit in the lowest-margin segment.**
+> What you want (wide options + AI cannot touch it) lives on field commissioning and process judgment, not on the algorithm side.
+>
+> **90-day action #1**: talk to your advisor once. **Hand over** the "biomimetic control" idea,
+> and ask one question: "Can I take over some real-hardware module, even the smallest one?"
+>
+> **When to stop**: joined none of three teams + no module from the advisor → switch labs.
+> Because a year in that lab with neither work nor a team makes you a **bystander**.
+
+**Full worked example** (user's own words, every reason, confidence labels, and what a bad output looks like):
+[examples/01-cs-freshman-to-manufacturing.md](examples/01-cs-freshman-to-manufacturing.md)
+
+---
 ## What it solves
 
 When a user says "I want to change careers," "is this industry still viable," or "where should I go," most tools either offer a comforting "the future is bright" or simply say "it depends."
