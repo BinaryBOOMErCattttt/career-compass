@@ -1,4 +1,4 @@
-# two-gates
+# career-compass
 
 **中文** | [English](README.en.md)
 

@@ -1,4 +1,4 @@
-# two-gates
+# career-compass
 
 [中文](README.md) | **English**
 
@@ -88,7 +88,7 @@ So if you must cut cost: **cut divergence first, never cut critique.**
 ## Directory structure
 
 ```
-two-gates/
+career-compass/
 ├── SKILL.md              Main rules: 24 principles, questioning style, result-sheet format
 ├── README.md             Chinese README
 ├── README.en.md          This file
@@ -116,10 +116,10 @@ two-gates/
 
 ```
 # Windows
-xcopy /E /I two-gates %USERPROFILE%\.dsh\skills\two-gates
+xcopy /E /I career-compass %USERPROFILE%\.dsh\skills\career-compass
 
 # macOS / Linux
-cp -r two-gates ~/.dsh/skills/
+cp -r career-compass ~/.dsh/skills/
 ```
 
 After that it appears in the skill list of a new session. **No restart needed, but the current session may not see it — open a new one.**

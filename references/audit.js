@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = process.argv[2] || require('path').dirname(__dirname);
-const MIRROR = path.join(process.env.USERPROFILE, '.dsh', 'skills', 'two-gates');
+const MIRROR = path.join(process.env.USERPROFILE, '.dsh', 'skills', 'career-compass');
 
 const files = ['SKILL.md'].concat(
   fs.readdirSync(path.join(ROOT, 'references'))
