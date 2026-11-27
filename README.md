@@ -79,7 +79,8 @@
 
 ## 目录结构
 
-career-loop-breaker/
+```
+career-compass/
   SKILL.md              守则主体：24 条守则、提问方式、结果单格式
   README.md             中文说明
   README.en.md          英文说明
@@ -99,16 +100,23 @@ career-loop-breaker/
     asset-ledger.md     资产账本（A/B/C 类）
     experiment-card.md  单次实验记录卡
     audit.js           自动化审计脚本（12 组检查）
+```
 
 ## 安装
 
 **这就是一个标准 skill 目录，直接放进 skills 路径即可。**
 
 Windows:
-  xcopy /E /I career-loop-breaker %USERPROFILE%\.dsh\skills\career-loop-breaker
 
-或手动复制整个 career-loop-breaker 文件夹到：
-  C:\Users\<你的用户名>\.dsh\skills\
+```
+xcopy /E /I career-compass %USERPROFILE%\.dsh\skills\career-compass
+```
+
+或手动复制整个 career-compass 文件夹到：
+
+```
+C:\Users\<你的用户名>\.dsh\skills\
+```
 
 放进去后，新会话里会自动出现在技能列表。**不需要重启，但当前会话可能读不到，新开一个会话最稳。**
 
@@ -203,9 +211,9 @@ Windows:
 
 | 不需要 | 为什么 |
 |---|---|
-- **行业结论** | 这个框架刻意不含任何行业结论 |
-- **让语气更友好的 prompt 改写** | 语气规则是故意的（见 `SKILL.md` 第一守则·五） |
-- **更多判据** | 21 条已经到了「可验证」的边界，加判据而不加案例只会更糟 |
+| **行业结论** | 这个框架刻意不含任何行业结论 |
+| **让语气更友好的 prompt 改写** | 语气规则是故意的（见 `SKILL.md` 第一守则·五） |
+| **更多判据** | 21 条已经到了「可验证」的边界，加判据而不加案例只会更糟 |
 
 ---
 

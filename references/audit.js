@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * career-loop-breaker 全量审计脚本
+ * career-compass 全量审计脚本
  * 用法：node audit.js [skill目录]
- * 默认目录：C:/DSH WORK/career-loop-breaker
+ * 默认目录：C:/DSH WORK/career-compass
  *
  * 改完任何文件后跑一次。全部 OK 才算改完。
  */
@@ -29,7 +29,7 @@ const ok = m => console.log('  \x1b[32mOK\x1b[0m  ' + m);
 const bad = m => { console.log('  \x1b[31mBAD\x1b[0m ' + m); FAIL++; };
 const warn = m => console.log('  \x1b[33mWARN\x1b[0m ' + m);
 
-console.log('\n===== career-loop-breaker 全量审计 =====');
+console.log('\n===== career-compass 全量审计 =====');
 console.log('目录: ' + ROOT);
 console.log('文件: ' + files.length + ' 个\n');
 

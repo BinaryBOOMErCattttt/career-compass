@@ -92,7 +92,7 @@ io.open(p, "w", encoding="utf-8", newline="\r\n").write(s)
 **改完任何文件后跑一次。全部通过才算改完。**
 
 ```bash
-cd career-loop-breaker
+cd career-compass
 node references/audit.js
 ```
 
