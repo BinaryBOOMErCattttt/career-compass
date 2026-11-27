@@ -94,7 +94,7 @@ two-gates/
 ├── README.en.md          This file
 ├── LICENSE               MIT
 ├── diagrams/             Two Mermaid diagrams
-├── examples/             Worked example (anonymized)
+├── examples/             Worked example (anonymized, CN + EN)
 └── references/
     ├── criteria.md       19 judgment criteria (single source of truth)
     ├── data-sources.md   Five-dimension framework + data discipline + sample tiers

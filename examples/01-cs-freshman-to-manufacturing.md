@@ -1,6 +1,6 @@
 # Worked example: from user input to result sheet
 
-[Back to README (English)](../README.en.md) | [返回中文 README](../README.md)
+[中文版](01-cs-freshman-to-manufacturing.zh.md) | [Back to README (English)](../README.en.md)
 
 > This is a real case, anonymized. Names, cities, and dollar amounts are unchanged in structure but may be blurred in details.
 > The point is to show **the shape of the output**, not to give you advice about this hypothetical person.

@@ -36,7 +36,7 @@
 > 因为在实验室待了一年既没拿到活也没进队，说明你是**旁观者**。
 
 **完整样例**（含用户原话、逐条理由、把握度标注、坏输出对照）：
-[examples/01-cs-freshman-to-manufacturing.md](examples/01-cs-freshman-to-manufacturing.md)
+[examples/01-cs-freshman-to-manufacturing.zh.md](examples/01-cs-freshman-to-manufacturing.zh.md)
 
 ---
 ## 它解决什么问题
@@ -83,7 +83,7 @@ career-loop-breaker/
   SKILL.md              守则主体：24 条守则、提问方式、结果单格式
   README.md             中文说明
   README.en.md          英文说明
-  examples/             样例（匿名化的真实案例）
+  examples/             样例（匿名化的真实案例，中英双语）
   LICENSE               MIT
   diagrams/             两套原理图（Mermaid）
   references/
