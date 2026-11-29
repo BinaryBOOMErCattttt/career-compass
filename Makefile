@@ -9,7 +9,7 @@
 
 PY ?= python
 
-.PHONY: check audit test eval fixtures clean
+.PHONY: check audit test eval fixtures install-ci clean
 
 check: audit test
 
@@ -24,7 +24,12 @@ eval:
 
 fixtures:
 	@echo "合格样本: tests/fixtures/report-good.md"
-	@echo "违规样本: tests/fixtures/bad/ （7 份，每份只违反一条）"
+	@echo "违规样本: tests/fixtures/bad/ （8 份，每份只违反一条）"
+
+install-ci:
+	@mkdir -p .github/workflows
+	@cp ci/skill-check.yml .github/workflows/skill-check.yml
+	@echo "已复制到 .github/workflows/，需要 token 有 workflow scope 才能推送"
 
 clean:
 	rm -rf tests/results/*/raw 2>/dev/null || true
