@@ -1,0 +1,29 @@
+name: skill-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.9 已 EOL，Ubuntu 26.04 镜像不再提供预编译包，固定到 22.04
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.12"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 静态审计（S01-S08）
+        run: python tools/skill_audit.py
+      - name: 断言变异测试（A001-A012）
+        run: python -m unittest discover -s tests -v
+      - name: 用例清单可解析
+        run: python tests/run_blind_eval.py --dry-run
