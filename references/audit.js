@@ -115,15 +115,18 @@ if (!noWait) ok('所有判据都写了取不到证据怎么办');
 // ---------- 5. 判据编号可追溯 ----------
 console.log('\n[5] 判据编号可追溯');
 const all = files.map(read).join('\n');
-const ids = new Set((all.match(/\b(I[1-9][a-c]?|M[1-3]|S[1-7])\b/g) || []));
+const ids = new Set((all.match(/\b(I[1-9](?:-[a-c])?|M[1-3]|S[1-7])\b/g) || []));
 const missing = [];
 for (const id of ids) {
-  const base = id.replace(/[a-c]$/, '');
-  const has = crit.includes('## ' + base + ' ') || crit.includes('## ' + base + '（') || crit.includes('### ' + base + ' ');
+  const has = crit.includes('## ' + id + ' ') || crit.includes('## ' + id + '（')
+           || crit.includes('### ' + id + ' ') || crit.includes('### ' + id + '（');
   if (!has) missing.push(id);
 }
 if (missing.length) bad('缺定义: ' + missing.join(','));
-else ok(ids.size + ' 个编号全部有定义');
+else {
+  const mainCount = (crit.match(/^## [IMS]\S*/gm) || []).length;
+  ok(mainCount + ' 条主判据，' + ids.size + ' 个可引用编号（含 ' + (ids.size - mainCount) + ' 个子项）');
+}
 
 // ---------- 6. 交叉引用 ----------
 console.log('\n[6] 交叉引用有效性');
@@ -226,4 +229,10 @@ if (FAIL === 0) {
 } else {
   console.log('\x1b[31m发现 ' + FAIL + ' 个问题\x1b[0m');
   process.exit(1);
+}
+
+for (const id of ids) {
+  const has = crit.includes('## ' + id + ' ') || crit.includes('## ' + id + '（')
+           || crit.includes('### ' + id + ' ') || crit.includes('### ' + id + '（');
+  if (!has) missing.push(id);
 }

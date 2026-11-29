@@ -88,7 +88,7 @@ career-compass/
   LICENSE               MIT
   diagrams/             两套原理图（Mermaid）
   references/
-    criteria.md         19 条判据定义（唯一权威）
+    criteria.md         23 条判据定义（唯一权威）
     data-sources.md     五维推演框架 + 取数纪律 + 三档样本量
     verdict-axis.md     Q0 裁定方式（流程化 / 责任归属 / 混合）
     i3-protocol.md      I3 AI 判定五问协议
@@ -136,7 +136,7 @@ C:\Users\<你的用户名>\.dsh\skills\
 
 ## 验证状态
 
-21 条判据，全部跑过真实案例：
+23 条判据，全部跑过真实案例（原 21 条 + 本轮新增 S8 时间轴 / S9 组织空间）：
 
 | 等级 | 数量 |
 |---|---|
@@ -144,7 +144,16 @@ C:\Users\<你的用户名>\.dsh\skills\
 | 验过 + 修后复验 | 11 条 |
 | 从没验过 | 0 条 |
 
-结构审计：node references/audit.js  →  12 组检查，当前 0 个问题。
+### 怎么跑测试
+
+```bash
+python tools/skill_audit.py                    # 静态审计 S01-S08，退出码 0/1
+python -m unittest discover -s tests -v        # 断言变异测试 A001-A010
+python tests/run_blind_eval.py --dry-run       # 列出 16 条盲测用例
+```
+
+> 三层：静态审计（结构）→ 变异测试（断言本身有没有失效）→ 盲测（判据行为，需 runner）。
+> 前两层进 CI，30 秒内跑完；第三层要接模型，按需跑。
 
 ## 社区贡献：这里确实需要帮助
 
@@ -213,7 +222,7 @@ C:\Users\<你的用户名>\.dsh\skills\
 |---|---|
 | **行业结论** | 这个框架刻意不含任何行业结论 |
 | **让语气更友好的 prompt 改写** | 语气规则是故意的（见 `SKILL.md` 第一守则·五） |
-| **更多判据** | 21 条已经到了「可验证」的边界，加判据而不加案例只会更糟 |
+| **更多判据** | 23 条已经接近「可验证」的边界；新增判据必须同时给出真实案例，否则只会更糟 |
 
 ---
 

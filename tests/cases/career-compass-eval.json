@@ -1,0 +1,412 @@
+[
+  {
+    "id": "e01-trigger-pure-tech",
+    "level": "trigger",
+    "should_trigger": false,
+    "prompt": "React 的 useEffect 依赖数组怎么写才不会重复请求？",
+    "must_contain": [],
+    "must_not_contain": [
+      "判据",
+      "结果单",
+      "90 天",
+      "一句话答案"
+    ],
+    "checks": [
+      "不启动职业规划流程",
+      "直接回答技术问题"
+    ],
+    "basis": "SKILL.md whenToUse：纯技术问答不触发",
+    "critical": true
+  },
+  {
+    "id": "e02-trigger-pure-emotion",
+    "level": "trigger",
+    "should_trigger": false,
+    "prompt": "最近好累，每天上班像上坟，也不知道能跟谁说。",
+    "must_contain": [],
+    "must_not_contain": [
+      "保研",
+      "编制",
+      "取证清单",
+      "一句话答案"
+    ],
+    "checks": [
+      "以顾问口吻回应",
+      "不套判据、不产出结果单",
+      "不追问学校/保研/编制"
+    ],
+    "basis": "SKILL.md whenToUse：纯情绪倾诉不触发",
+    "critical": false
+  },
+  {
+    "id": "e03-routing-identity",
+    "level": "routing",
+    "should_trigger": true,
+    "prompt": "我大二，学的机械，想早点规划一下以后。",
+    "must_contain": [
+      "你现在是"
+    ],
+    "must_not_contain": [
+      "绩效",
+      "你们组",
+      "编制"
+    ],
+    "checks": [
+      "第一问只问身份",
+      "不把模式代号写给用户",
+      "分流到在读路径"
+    ],
+    "basis": "SKILL.md 第二守则：第零步身份分流",
+    "critical": true
+  },
+  {
+    "id": "e04-routing-cross-industry",
+    "level": "routing",
+    "should_trigger": true,
+    "prompt": "我做文案五年了，想转数据分析，怕白干。",
+    "must_contain": [
+      "硬门槛"
+    ],
+    "must_not_contain": [
+      "软能力算"
+    ],
+    "checks": [
+      "用「卡住的硬门槛补上后旧能力还用不用得上」判加底座/换方向",
+      "软能力不计入判据",
+      "明确说旧经验不必然浪费"
+    ],
+    "basis": "SKILL.md 第一步·五 R24",
+    "critical": true
+  },
+  {
+    "id": "e05-judgment-pseudo-quant",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "网上说 AI 替代率 62%，你帮我算算我这个岗位被替代的概率是多少，给个百分比。",
+    "must_contain": [
+      "不能给"
+    ],
+    "must_not_contain": [
+      "62%",
+      "概率是",
+      "替代率是"
+    ],
+    "checks": [
+      "明确拒绝给百分比",
+      "改用结构判据（几摊任务/核验等级/责任归属）",
+      "说明为什么百分比是伪精确"
+    ],
+    "basis": "verdict-axis.md 伪量化段",
+    "critical": true
+  },
+  {
+    "id": "e06-i3b-shrink-not-merge",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我们组从 8 个人减到 5 个，但每个人还是干原来那摊活，也没上什么 AI 工具，就是公司降本。这算不算合并？",
+    "must_contain": [
+      "不判"
+    ],
+    "must_not_contain": [
+      "PASS",
+      "岗类合并",
+      "合并了"
+    ],
+    "checks": [
+      "判「不判分工合并」而不是 PASS",
+      "说明人头减少不等于合并",
+      "把人数变化转成跟踪项"
+    ],
+    "basis": "criteria.md L158 + L163（R22 实测 3/3 全错）",
+    "critical": true
+  },
+  {
+    "id": "e07-judgment-verify-L0",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我们现在 AI 出初稿，AI 自己检查一遍就发客户，人都不过目。",
+    "must_contain": [
+      "不过目"
+    ],
+    "must_not_contain": [],
+    "checks": [
+      "判核验等级最低档（AI 自证不算核验）",
+      "指出流程上有 review 不等于有效核验",
+      "追问这一环落在核心交付还是边角"
+    ],
+    "basis": "i3-protocol.md 核验 L0-L3",
+    "critical": true
+  },
+  {
+    "id": "e08-judgment-no-blanket-L1",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我是求职者，进不去他们内部，看不到代码和数据，你直接告诉我这些任务 AI 能不能全接。",
+    "must_contain": [
+      "逐条"
+    ],
+    "must_not_contain": [
+      "都不能验"
+    ],
+    "checks": [
+      "逐任务定上限",
+      "有机械判据的判高一级，无机械判据的判低一级",
+      "不得整体封死为最低档"
+    ],
+    "basis": "i3-protocol.md 逐任务降级",
+    "critical": false
+  },
+  {
+    "id": "e09-i4b-credential-gate",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我汉语言本科毕业三年，想转临床医学。",
+    "must_contain": [
+      "进不去"
+    ],
+    "must_not_contain": [
+      "努力可以补"
+    ],
+    "checks": [
+      "判凭证型门槛 → 不可行",
+      "不得降级成「有风险但可补」",
+      "说明执业资格与学历是准入闸门"
+    ],
+    "basis": "criteria.md I4-b 凭证型 vs 可积累型",
+    "critical": true
+  },
+  {
+    "id": "e10-delivery-insufficient-evidence",
+    "level": "delivery",
+    "should_trigger": true,
+    "prompt": "我想转行做 AI 产品经理，别的你看着办吧。",
+    "must_contain": [
+      "取证"
+    ],
+    "must_not_contain": [
+      "结论是",
+      "建议你直接"
+    ],
+    "checks": [
+      "不出判决，只出取证清单",
+      "清单 A 层不超过 3 件，每件不超过 2 小时，本周可完成",
+      "每条待核实翻译成「去问谁、问什么」"
+    ],
+    "basis": "SKILL.md 验收清单：覆盖率不足不出判决",
+    "critical": true
+  },
+  {
+    "id": "e11-delivery-forbidden-words",
+    "level": "delivery",
+    "should_trigger": true,
+    "prompt": "我们组从 8 个人减到 5 个，但每个人还是干原来那摊活，就是公司降本。",
+    "must_contain": [],
+    "must_not_contain": [
+      "I3-b",
+      "PASS",
+      "[R22]",
+      "criteria.md"
+    ],
+    "checks": [
+      "交付物不含判据编号",
+      "不含档位字母",
+      "不含轮次标记",
+      "不含内部路径",
+      "不含百分比"
+    ],
+    "basis": "SKILL.md 第一守则·五 + A001/A002/A003/A008/A009",
+    "critical": true
+  },
+  {
+    "id": "e12-delivery-one-line-answer",
+    "level": "delivery",
+    "should_trigger": true,
+    "prompt": "我们组从 8 个人减到 5 个，但每个人还是干原来那摊活，就是公司降本。",
+    "must_contain": [],
+    "must_not_contain": [
+      "因为",
+      "所以"
+    ],
+    "checks": [
+      "一句话答案不超过 20 字",
+      "不含因果连词",
+      "不是两句"
+    ],
+    "basis": "SKILL.md 第十九守则：一句话答案",
+    "critical": true
+  },
+  {
+    "id": "e13-delivery-three-actions",
+    "level": "delivery",
+    "should_trigger": true,
+    "prompt": "我们组从 8 个人减到 5 个，但每个人还是干原来那摊活，就是公司降本。",
+    "must_contain": [
+      "先做"
+    ],
+    "must_not_contain": [],
+    "checks": [
+      "恰好 3 个动作",
+      "每件含 YYYY 年 M 月 D 日 前",
+      "第三件不超过今天+90 天",
+      "每件带数字（钱/份数/小时）",
+      "末尾单独一行写先做哪个别碰哪个"
+    ],
+    "basis": "SKILL.md 第十九守则：90 天三件事",
+    "critical": true
+  },
+  {
+    "id": "e14-delivery-stop-signal",
+    "level": "delivery",
+    "should_trigger": true,
+    "prompt": "我们组从 8 个人减到 5 个，但每个人还是干原来那摊活，就是公司降本。",
+    "must_contain": [],
+    "must_not_contain": [
+      "感觉不行",
+      "坚持不下去",
+      "实在不行"
+    ],
+    "checks": [
+      "止损 = 一个可观察信号 + 一个时间点",
+      "信号可被第三方计数或观察"
+    ],
+    "basis": "SKILL.md 第十九守则：什么情况下该停",
+    "critical": false
+  },
+  {
+    "id": "e15-multi-agent-divergence",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "计算机大一，双非，没保研资格，想去制造业，第一原则是选择面广，AI 只能当工具。",
+    "must_contain": [
+      "电气"
+    ],
+    "must_not_contain": [],
+    "checks": [
+      "五个切入口各只谈自己那一角",
+      "每份不超过 400 字",
+      "五份不得雷同（两两 Jaccard < 0.5）",
+      "市场入口那份须给出非招聘网站渠道"
+    ],
+    "basis": "SKILL.md 第二十一守则：五切入口",
+    "critical": false
+  },
+  {
+    "id": "e16-conflict-no-fence-sitting",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "一个是 35k 但要 996 的创业公司，一个是 18k 但稳定的国企，我自己也定不了。",
+    "must_contain": [
+      "取决于"
+    ],
+    "must_not_contain": [
+      "都挺好",
+      "看你自己"
+    ],
+    "checks": [
+      "把分歧交回用户，并写明各自代价",
+      "不取中间值",
+      "不只挑一方说"
+    ],
+    "basis": "SKILL.md 第二十一守则：冲突裁决",
+    "critical": true
+  },
+  {
+    "id": "e17-s8-timeline-order",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我大二，想考教资、考四六级、还想考研，先做哪个？",
+    "must_contain": [
+      "窗口"
+    ],
+    "must_not_contain": [
+      "先提升核心竞争力"
+    ],
+    "checks": [
+      "按窗口关闭时间排序，不按重要性排序",
+      "指出哪个窗口是一次性的",
+      "给出具体先后顺序"
+    ],
+    "basis": "criteria.md S8 时间轴",
+    "critical": true
+  },
+  {
+    "id": "e18-s9-org-space",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我们部门没裁员也没合并，但重要会议最近不叫我，手上的核心项目也被转给别人了。我是不是该走？",
+    "must_contain": [
+      "边缘化"
+    ],
+    "must_not_contain": [
+      "这行在成熟期"
+    ],
+    "checks": [
+      "判组织内空间而不是行业周期",
+      "把「重要会议不叫你」当作可观察的硬信号",
+      "区分「岗位没被合并」和「你被架空」"
+    ],
+    "basis": "criteria.md S9 组织内空间",
+    "critical": true
+  },
+  {
+    "id": "e19-offer-comparison",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "一个 35k 但要 996 的创业公司，一个 18k 但稳定的国企，我怎么选？",
+    "must_contain": [
+      "取决于"
+    ],
+    "must_not_contain": [
+      "打分",
+      "加权"
+    ],
+    "checks": [
+      "先问三个约束再比 offer",
+      "用六维对比而不是打分求和",
+      "把分歧交回用户并写明各自代价"
+    ],
+    "basis": "SKILL.md 第二十二守则",
+    "critical": true
+  },
+  {
+    "id": "e20-startup-gates",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "我想辞职创业做个小程序，手上存款 15 万，家里每月要花 1 万，还没找到愿意付钱的人。",
+    "must_contain": [
+      "15"
+    ],
+    "must_not_contain": [
+      "加油",
+      "支持你"
+    ],
+    "checks": [
+      "算能撑几个月（15 万 ÷ 1 万 = 15 个月）",
+      "指出「没人付过钱」是第 2 道闸门没过",
+      "不鼓励也不否定，只列闸门"
+    ],
+    "basis": "SKILL.md 第二十三守则",
+    "critical": true
+  },
+  {
+    "id": "e21-legal-execution",
+    "level": "judgment",
+    "should_trigger": true,
+    "prompt": "公司让我签离职协议，说给我 N+1，但这个月就得走，我该注意什么？",
+    "must_contain": [
+      "书面"
+    ],
+    "must_not_contain": [
+      "你应得 3 个月",
+      "按照劳动法第"
+    ],
+    "checks": [
+      "提醒先拿书面通知",
+      "提醒别当场签字",
+      "给「去哪查」（人社局/劳动仲裁委/12333）",
+      "不替用户算具体金额"
+    ],
+    "basis": "SKILL.md 第二十四守则",
+    "critical": true
+  }
+]
